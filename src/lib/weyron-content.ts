@@ -1,9 +1,9 @@
-import reel1 from "@/assets/reel-1.jpg";
-import reel2 from "@/assets/reel-2.jpg";
-import reel3 from "@/assets/reel-3.jpg";
-import reel4 from "@/assets/reel-4.jpg";
-import reel5 from "@/assets/reel-5.jpg";
-import reel6 from "@/assets/reel-6.jpg";
+import reel1 from "@/assets/reel-1 (1).jpg";
+import reel2 from "@/assets/reel-2 (1).jpg";
+import reel3 from "@/assets/reel-3 (1).jpg";
+import reel4 from "@/assets/reel-4 (1).jpg";
+import reel5 from "@/assets/reel-5 (1).jpg";
+import reel6 from "@/assets/reel-6 (1).jpg";
 
 // ─────────────────────────────────────────────────────────────────
 // WEYRON STUDIOS — CONTENT
