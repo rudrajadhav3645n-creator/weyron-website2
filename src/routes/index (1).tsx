@@ -526,7 +526,7 @@ function Testimonials() {
 /* ─────────────── CONTACT FORM ─────────────── */
 // Get a free access key at https://web3forms.com using weyronstudios@gmail.com,
 // then paste it below. Messages are delivered to that inbox.
-const WEB3FORMS_ACCESS_KEY = "PASTE_YOUR_WEB3FORMS_KEY_HERE";
+const WEB3FORMS_ACCESS_KEY = "04240a6d-3668-4c24-a249-945ff8760e5d";
 
 const fieldClass =
   "w-full border border-white/10 bg-transparent px-4 py-4 text-base text-white outline-none transition-colors placeholder:text-white/30 focus:border-white/40";
