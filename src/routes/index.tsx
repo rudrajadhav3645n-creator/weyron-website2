@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "motion/react";
 import { ArrowUpRight, Play } from "lucide-react";
-import bannerAsset from "@/assets/weyron-banner.png.asset.json";
-import logoAsset from "@/assets/weyron-logo.png.asset.json";
+import bannerSrc from "@/assets/Weyron Studios Banner Resized.png";
+import logoSrc from "@/assets/logo.png";
 import {
   showreel,
   projects,
@@ -12,6 +12,9 @@ import {
   moreTestimonials,
   contact,
 } from "@/lib/weyron-content";
+
+const bannerAsset = { url: bannerSrc };
+const logoAsset = { url: logoSrc };
 
 export const Route = createFileRoute("/")({
   head: () => ({
