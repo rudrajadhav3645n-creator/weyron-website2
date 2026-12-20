@@ -119,7 +119,6 @@ export const channelTestimonials: ChannelTestimonial[] = [
     subscriberCount: "12.5K",
     quote:
       "The work you guys have done is fantastic and I look forward to creating future masterpieces!",
-    date: "December 15, 2026",
     category: "Client feedback",
   },
   {
@@ -130,7 +129,6 @@ export const channelTestimonials: ChannelTestimonial[] = [
       "https://yt3.googleusercontent.com/nEA_VTlHNXTi6MGu4dCvcRf4XTCY6Ln8yBJBZv4zkAeV89lP16vrkEBPH48QCniSqcihisDkxjk=s900-c-k-c0x00ffffff-no-rj",
     subscriberCount: "10.6K",
     quote: "I love what you did with the video, you legit blew my mind.",
-    date: "December 4, 2026",
     category: "Client feedback",
   },
   {
@@ -139,7 +137,6 @@ export const channelTestimonials: ChannelTestimonial[] = [
     channelUrl: "https://www.youtube.com/@D1gaming",
     quote:
       "Thanks for all the hard work, y’all. I really do appreciate the effort you put into this.",
-    date: "July 22, 2026",
     category: "Client feedback",
   },
   {
@@ -151,7 +148,6 @@ export const channelTestimonials: ChannelTestimonial[] = [
     subscriberCount: "1.43K",
     quote:
       "My wife also has a channel where she talks about books and she is looking for an editor. So there is a potential to get both of our channels.",
-    date: "July 2026",
     category: "Professional interest",
     context: "Referral potential",
   },
@@ -177,7 +173,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "SaaS Motion Graphics",
+    title: "Motion Graphics",
     category: "Product / Motion",
     vimeoId: "1225794284",
     thumbnail: reel2,
