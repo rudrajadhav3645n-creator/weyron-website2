@@ -228,7 +228,7 @@ function Hero() {
               REEL — 00:24
             </p>
             <h2 className="[font-family:var(--font-display)] mt-2 text-2xl tracking-tight text-white md:text-3xl">
-              Selected Frames, 2024–2026
+              Selected Frames
             </h2>
           </div>
           <a
@@ -276,7 +276,7 @@ function WorkGrid() {
       <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
         <div>
           <p className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.5em] text-white/40">
-            CASE STUDIES — 2026
+            CASE STUDIES
           </p>
           <h2 className="[font-family:var(--font-display)] mt-3 text-3xl tracking-tight text-white md:text-5xl">
             Selected work.
@@ -364,6 +364,9 @@ function Marquee() {
 }
 
 /* ─────────────── TESTIMONIALS ─────────────── */
+// Set to true to bring back the sample testimonials (featured + extra grid).
+const SHOW_TEMPLATE_TESTIMONIALS = false;
+
 function Testimonials() {
   return (
     <section id="voices" className="relative mx-auto max-w-7xl px-6 py-24 md:py-40">
@@ -392,11 +395,6 @@ function Testimonials() {
                   ? "CLIENT FEEDBACK"
                   : `PROFESSIONAL INTEREST${testimonial.context ? ` · ${testimonial.context.toUpperCase()}` : ""}`}
               </span>
-              {testimonial.date && (
-                <span className="shrink-0 text-right text-[11px] text-white/35">
-                  {testimonial.date}
-                </span>
-              )}
             </div>
 
             <blockquote className="[font-family:var(--font-display)] flex-1 text-lg italic leading-relaxed text-white/90 md:text-xl">
@@ -446,6 +444,7 @@ function Testimonials() {
       </div>
 
       {/* Featured 3 */}
+      {SHOW_TEMPLATE_TESTIMONIALS && (
       <div className="grid gap-6 md:grid-cols-3">
         {featuredTestimonials.map((t, i) => (
           <motion.article
@@ -484,8 +483,10 @@ function Testimonials() {
           </motion.article>
         ))}
       </div>
+      )}
 
       {/* Remaining grid */}
+      {SHOW_TEMPLATE_TESTIMONIALS && (
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {moreTestimonials.map((t, i) => (
           <motion.article
@@ -519,6 +520,7 @@ function Testimonials() {
           </motion.article>
         ))}
       </div>
+      )}
     </section>
   );
 }
@@ -654,15 +656,12 @@ function ContactForm() {
 function Contact() {
   const links = [
     { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
-    { label: "LinkedIn", value: "/in/weyron-studios", href: contact.linkedin },
-    { label: "Instagram", value: "@weyronstudios", href: contact.instagram },
-    { label: "Discord", value: "discord.gg/FWWRGqBCy", href: contact.discord },
   ];
   return (
     <section id="contact" className="relative border-t border-white/10 px-6 py-32 md:py-48">
       <div className="mx-auto max-w-6xl">
         <p className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.5em] text-white/40">
-          CONTACT — 2026
+          CONTACT
         </p>
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -680,7 +679,7 @@ function Contact() {
           <ContactForm />
         </div>
 
-        <div className="mt-px grid gap-px border border-white/10 bg-white/10 md:grid-cols-2">
+        <div className="mt-px grid gap-px border border-white/10 bg-white/10">
           {links.map((l) => (
             <a
               key={l.label}
