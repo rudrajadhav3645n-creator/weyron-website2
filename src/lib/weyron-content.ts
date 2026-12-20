@@ -162,7 +162,7 @@ export const channelTestimonials: ChannelTestimonial[] = [
     channelImage:
       "https://yt3.googleusercontent.com/i_o3Hx1ER39qF87gT6nOqS7fn8M-F5SNLjCnNiUzEiJ4MmyhhMtvVkD_W3aQd4NB1AnemY4m=s900-c-k-c0x00ffffff-no-rj",
     subscriberCount: "1.11K",
-    quote: "I’d love to work a with Weyron Studios for future projects.",
+    quote: "I’d love to work with Weyron Studios for future projects.",
     category: "Professional interest",
     context: "Future projects",
   },
