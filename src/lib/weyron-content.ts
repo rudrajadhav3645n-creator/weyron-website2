@@ -197,6 +197,7 @@ export const projects: Project[] = [
   // Talking Head / Explainer
   { title: "Talking Head 01", category: "Talking Head / Explainer", vimeoId: "1257132625" },
   { title: "Talking Head 02", category: "Talking Head / Explainer", vimeoId: "1257132637" },
+  { title: "Talking Head 03", category: "Talking Head / Explainer", vimeoId: "1257335958" },
 ];
 
 // ─────────────────────────────────────────────────────────────────
