@@ -11,12 +11,6 @@ import reel6 from "@/assets/reel-6 (1).jpg";
 // and the site updates. No code knowledge required.
 // ─────────────────────────────────────────────────────────────────
 
-export const showreel = {
-  // YouTube video ID — replace with a new ID to swap the showreel.
-  youtubeId: "JfaNNhaky2I",
-  poster: reel1,
-};
-
 export type Testimonial = {
   name: string;
   handle: string;
@@ -164,31 +158,89 @@ export const channelTestimonials: ChannelTestimonial[] = [
   },
 ];
 
+// ─────────────────────────────────────────────────────────────────
+// PORTFOLIO VIDEOS (Vimeo)
+// "vimeoId" is the number at the end of the Vimeo link,
+// e.g. https://vimeo.com/1257132727 -> "1257132727".
+// "category" must be exactly one of the four names in videoCategories.
+// ─────────────────────────────────────────────────────────────────
+
+export const videoCategories = [
+  "Gaming",
+  "Real Estate",
+  "Motion Graphics",
+  "Talking Head / Explainer",
+] as const;
+
+export type VideoCategory = (typeof videoCategories)[number];
+
 export type Project = {
   title: string;
-  category: string;
+  category: VideoCategory;
   vimeoId: string;
-  thumbnail: string;
 };
 
 export const projects: Project[] = [
+  // Gaming
+  { title: "Gaming", category: "Gaming", vimeoId: "1225791552" },
+
+  // Real Estate
+  { title: "Real Estate Property Showcase", category: "Real Estate", vimeoId: "1225785620" },
+  { title: "Real Estate Showcase 02", category: "Real Estate", vimeoId: "1257132727" },
+  { title: "Real Estate Showcase 03", category: "Real Estate", vimeoId: "1257133161" },
+
+  // Motion Graphics
+  { title: "Motion Graphics", category: "Motion Graphics", vimeoId: "1225794284" },
+  { title: "Motion Graphics 02", category: "Motion Graphics", vimeoId: "1257132551" },
+  { title: "Motion Graphics 03", category: "Motion Graphics", vimeoId: "1257132664" },
+
+  // Talking Head / Explainer
+  { title: "Talking Head 01", category: "Talking Head / Explainer", vimeoId: "1257132625" },
+  { title: "Talking Head 02", category: "Talking Head / Explainer", vimeoId: "1257132637" },
+];
+
+// ─────────────────────────────────────────────────────────────────
+// HOW IT WORKS
+// ─────────────────────────────────────────────────────────────────
+
+export type ProcessStep = { title: string; text: string };
+
+export const processSteps: ProcessStep[] = [
   {
-    title: "Motion Graphics",
-    category: "Product / Motion",
-    vimeoId: "1225794284",
-    thumbnail: reel2,
+    title: "Send us your footage",
+    text: "Email your raw footage (or a download link for large files) with your project description, requirements and budget.",
   },
   {
-    title: "Real Estate Property Showcase",
-    category: "Commercial / Lifestyle",
-    vimeoId: "1225785620",
-    thumbnail: reel4,
+    title: "Review and pricing",
+    text: "We go through everything you send, agree the final price with you, and assign the project to our team.",
   },
   {
-    title: "Gaming",
-    category: "Esports / Cinematic",
-    vimeoId: "1225791552",
-    thumbnail: reel6,
+    title: "Planning",
+    text: "Our team reviews your footage, arranges the structure of the edit and picks the best clips.",
+  },
+  {
+    title: "Music for approval",
+    text: "We send you the music selected for your project for your confirmation.",
+  },
+  {
+    title: "Your confirmation",
+    text: "You confirm the music, and we move into production.",
+  },
+  {
+    title: "Production",
+    text: "We start work on your video.",
+  },
+  {
+    title: "Watermarked delivery",
+    text: "We deliver the watermarked project together with a quotation for the agreed price.",
+  },
+  {
+    title: "Payment",
+    text: "You pay the agreed amount.",
+  },
+  {
+    title: "Final delivery",
+    text: "We send you the final, unwatermarked videos.",
   },
 ];
 
