@@ -6,8 +6,10 @@ import { ArrowUpRight, Play } from "lucide-react";
 import bannerSrc from "@/assets/Weyron Studios Banner Resized.png";
 import logoSrc from "@/assets/logo.png";
 import {
-  showreel,
   projects,
+  videoCategories,
+  processSteps,
+  type VideoCategory,
   channelTestimonials,
   featuredTestimonials,
   moreTestimonials,
@@ -60,6 +62,7 @@ function Index() {
       <Nav />
       <Hero />
       <WorkGrid />
+      <HowItWorks />
       <Marquee />
       <Testimonials />
       <Contact />
@@ -125,6 +128,7 @@ function Nav() {
       </a>
       <nav className="[font-family:var(--font-condensed)] flex items-center gap-6 text-[11px] tracking-[0.35em] text-white/70 md:gap-10 md:text-xs">
         <a href="#work" className="hover:text-white">WORK</a>
+        <a href="#process" className="hover:text-white">PROCESS</a>
         <a href="#voices" className="hover:text-white">VOICES</a>
         <a href="#contact" className="hover:text-white">CONTACT</a>
       </nav>
@@ -219,58 +223,15 @@ function Hero() {
           <div className="h-10 w-px bg-gradient-to-b from-white/60 to-transparent" />
         </motion.div>
       </motion.div>
-
-      {/* Showreel */}
-      <section id="reel" className="relative z-10 mx-auto max-w-7xl px-6 pb-24 pt-4 md:pb-32">
-        <div className="mb-6 flex items-end justify-between">
-          <div>
-            <p className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.5em] text-white/40">
-              REEL — 00:24
-            </p>
-            <h2 className="[font-family:var(--font-display)] mt-2 text-2xl tracking-tight text-white md:text-3xl">
-              Selected Frames
-            </h2>
-          </div>
-          <a
-            href={`https://youtu.be/${showreel.youtubeId}`}
-            target="_blank"
-            rel="noreferrer"
-            className="[font-family:var(--font-condensed)] inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[11px] tracking-[0.3em] text-white/70 backdrop-blur hover:border-white hover:text-white"
-          >
-            WATCH ON YOUTUBE
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="group relative aspect-video w-full overflow-hidden rounded-sm bg-black ring-1 ring-white/10"
-        >
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${showreel.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${showreel.youtubeId}&modestbranding=1&rel=0&playsinline=1`}
-            title="WEYRON Studios Showreel"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60 transition-opacity group-hover:opacity-30" />
-          <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 text-white/80">
-            <Play className="h-3.5 w-3.5 fill-white" />
-            <span className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.35em]">
-              WEYRON — SHOWREEL 2026
-            </span>
-          </div>
-        </motion.div>
-      </section>
     </section>
   );
 }
 
 /* ─────────────── WORK GRID ─────────────── */
 function WorkGrid() {
+  const [active, setActive] = useState<VideoCategory>(videoCategories[0]);
+  const items = projects.filter((p) => p.category === active);
+
   return (
     <section id="work" className="relative z-10 mx-auto max-w-7xl px-6 py-24 md:py-32">
       <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
@@ -283,54 +244,133 @@ function WorkGrid() {
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-white/50">
-          Three recent directions — motion systems, property storytelling, and
-          high-energy gaming cuts.
+          Gaming, real estate, motion graphics and talking-head explainers. Choose a
+          category to watch.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
-          <motion.article
-            key={p.vimeoId}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="group relative flex flex-col overflow-hidden border border-white/10 bg-white/[0.02] transition-colors hover:border-white/30"
-          >
-            <div className="relative aspect-video w-full overflow-hidden bg-black">
-              <iframe
-                src={`https://player.vimeo.com/video/${p.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0&controls=0`}
-                title={p.title}
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full scale-[1.01]"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-black/10 transition-opacity duration-500 group-hover:opacity-0" />
+      <div role="tablist" aria-label="Video categories" className="mb-10 flex flex-wrap gap-3">
+        {videoCategories.map((cat) => {
+          const isActive = cat === active;
+          return (
+            <button
+              key={cat}
+              role="tab"
+              type="button"
+              aria-selected={isActive}
+              onClick={() => setActive(cat)}
+              className={`[font-family:var(--font-condensed)] border px-5 py-3 text-[11px] tracking-[0.3em] transition-colors ${
+                isActive
+                  ? "border-white bg-white text-black"
+                  : "border-white/20 text-white/60 hover:border-white/50 hover:text-white"
+              }`}
+            >
+              {cat.toUpperCase()}
+            </button>
+          );
+        })}
+      </div>
 
-              {/* Watch on Vimeo — upper right, minimal */}
-              <a
-                href={`https://vimeo.com/${p.vimeoId}`}
-                target="_blank"
-                rel="noreferrer"
-                className="[font-family:var(--font-condensed)] absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-2.5 py-1.5 text-[9px] tracking-[0.25em] text-white/70 backdrop-blur-sm transition-colors hover:border-white/40 hover:text-white"
-              >
-                WATCH ON VIMEO
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
+      {items.length === 0 ? (
+        <div className="border border-white/10 bg-white/[0.02] px-6 py-20 text-center">
+          <p className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.5em] text-white/40">
+            {active.toUpperCase()}
+          </p>
+          <p className="[font-family:var(--font-display)] mt-4 text-xl text-white/70 md:text-2xl">
+            New work for this category is coming soon.
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((p, i) => (
+            <motion.article
+              key={p.vimeoId}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.9, delay: (i % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative flex flex-col overflow-hidden border border-white/10 bg-white/[0.02] transition-colors hover:border-white/30"
+            >
+              <div className="relative aspect-video w-full overflow-hidden bg-black">
+                <iframe
+                  src={`https://player.vimeo.com/video/${p.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0&controls=0`}
+                  title={p.title}
+                  allow="autoplay; fullscreen; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full scale-[1.01]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-black/10 transition-opacity duration-500 group-hover:opacity-0" />
 
-              {/* Title label — bottom left, like showreel */}
-              <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col gap-0.5">
-                <span className="[font-family:var(--font-condensed)] text-[9px] tracking-[0.35em] text-white/60">
-                  {p.category.toUpperCase()}
-                </span>
-                <span className="[font-family:var(--font-display)] text-xs tracking-tight text-white/90 md:text-sm">
-                  {p.title}
-                </span>
+                {/* Title label, bottom left */}
+                <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col gap-0.5">
+                  <span className="[font-family:var(--font-condensed)] text-[9px] tracking-[0.35em] text-white/60">
+                    {p.category.toUpperCase()}
+                  </span>
+                  <span className="[font-family:var(--font-display)] text-xs tracking-tight text-white/90 md:text-sm">
+                    {p.title}
+                  </span>
+                </div>
               </div>
-            </div>
-          </motion.article>
+            </motion.article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* ─────────────── HOW IT WORKS ─────────────── */
+function HowItWorks() {
+  return (
+    <section id="process" className="relative z-10 mx-auto max-w-7xl px-6 pb-24 md:pb-32">
+      <div className="mb-12 md:mb-16">
+        <p className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.5em] text-white/40">
+          PROCESS
+        </p>
+        <h2 className="[font-family:var(--font-display)] mt-3 text-3xl tracking-tight text-white md:text-5xl">
+          How it works.
+        </h2>
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/50">
+          A clear, step-by-step workflow from raw footage to final delivery.
+        </p>
+      </div>
+
+      <ol className="grid gap-px border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
+        {processSteps.map((step, i) => (
+          <motion.li
+            key={step.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, delay: (i % 3) * 0.08 }}
+            className="flex flex-col bg-[oklch(0.06_0_0)] p-8 md:p-10"
+          >
+            <span className="[font-family:var(--font-display)] text-3xl text-white/20">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <h3 className="[font-family:var(--font-display)] mt-6 text-xl text-white md:text-2xl">
+              {step.title}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-white/55">{step.text}</p>
+          </motion.li>
         ))}
+      </ol>
+
+      <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+        <a
+          href="#contact"
+          className="[font-family:var(--font-condensed)] group inline-flex items-center gap-3 rounded-full bg-white px-7 py-3.5 text-xs tracking-[0.35em] text-black transition-all hover:bg-white/90"
+        >
+          START A PROJECT
+          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+        <p className="text-sm text-white/45">
+          Or email us directly at{" "}
+          <a href={`mailto:${contact.email}`} className="text-white/80 underline underline-offset-4 hover:text-white">
+            {contact.email}
+          </a>
+        </p>
       </div>
     </section>
   );
