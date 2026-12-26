@@ -9,7 +9,6 @@ import {
   projects,
   videoCategories,
   processSteps,
-  type VideoCategory,
   channelTestimonials,
   featuredTestimonials,
   moreTestimonials,
@@ -229,12 +228,9 @@ function Hero() {
 
 /* ─────────────── WORK GRID ─────────────── */
 function WorkGrid() {
-  const [active, setActive] = useState<VideoCategory>(videoCategories[0]);
-  const items = projects.filter((p) => p.category === active);
-
   return (
     <section id="work" className="relative z-10 mx-auto max-w-7xl px-6 py-24 md:py-32">
-      <div className="mb-12 flex flex-col justify-between gap-6 md:mb-16 md:flex-row md:items-end">
+      <div className="mb-14 flex flex-col justify-between gap-6 md:mb-20 md:flex-row md:items-end">
         <div>
           <p className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.5em] text-white/40">
             CASE STUDIES
@@ -244,78 +240,60 @@ function WorkGrid() {
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-white/50">
-          Gaming, real estate, motion graphics and talking-head explainers. Choose a
-          category to watch.
+          Gaming, real estate, motion graphics and talking-head explainers.
         </p>
       </div>
 
-      <div role="tablist" aria-label="Video categories" className="mb-10 flex flex-wrap gap-3">
+      <div className="space-y-20 md:space-y-28">
         {videoCategories.map((cat) => {
-          const isActive = cat === active;
+          const items = projects.filter((p) => p.category === cat);
           return (
-            <button
-              key={cat}
-              role="tab"
-              type="button"
-              aria-selected={isActive}
-              onClick={() => setActive(cat)}
-              className={`[font-family:var(--font-condensed)] border px-5 py-3 text-[11px] tracking-[0.3em] transition-colors ${
-                isActive
-                  ? "border-white bg-white text-black"
-                  : "border-white/20 text-white/60 hover:border-white/50 hover:text-white"
-              }`}
-            >
-              {cat.toUpperCase()}
-            </button>
+            <div key={cat}>
+              <div className="mb-8 border-b border-white/10 pb-4">
+                <h3 className="[font-family:var(--font-display)] text-2xl tracking-tight text-white md:text-3xl">
+                  {cat}
+                </h3>
+              </div>
+
+              {items.length === 0 ? (
+                <p className="text-sm text-white/45">New work for this category is coming soon.</p>
+              ) : (
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {items.map((p, i) => (
+                    <motion.article
+                      key={p.vimeoId}
+                      initial={{ opacity: 0, y: 40 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-80px" }}
+                      transition={{ duration: 0.9, delay: (i % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                      className="group relative flex flex-col overflow-hidden border border-white/10 bg-white/[0.02] transition-colors hover:border-white/30"
+                    >
+                      <div className="relative aspect-video w-full overflow-hidden bg-black">
+                        <iframe
+                          src={`https://player.vimeo.com/video/${p.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0&controls=0`}
+                          title={p.title}
+                          allow="autoplay; fullscreen; picture-in-picture"
+                          allowFullScreen
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full scale-[1.01]"
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-black/10 transition-opacity duration-500 group-hover:opacity-0" />
+
+                        {/* Title label, bottom left */}
+                        <div className="pointer-events-none absolute bottom-3 left-3">
+                          <span className="[font-family:var(--font-display)] text-xs tracking-tight text-white/90 md:text-sm">
+                            {p.title}
+                          </span>
+                        </div>
+                      </div>
+                    </motion.article>
+                  ))}
+                </div>
+              )}
+            </div>
           );
         })}
       </div>
-
-      {items.length === 0 ? (
-        <div className="border border-white/10 bg-white/[0.02] px-6 py-20 text-center">
-          <p className="[font-family:var(--font-condensed)] text-[11px] tracking-[0.5em] text-white/40">
-            {active.toUpperCase()}
-          </p>
-          <p className="[font-family:var(--font-display)] mt-4 text-xl text-white/70 md:text-2xl">
-            New work for this category is coming soon.
-          </p>
-        </div>
-      ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((p, i) => (
-            <motion.article
-              key={p.vimeoId}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.9, delay: (i % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative flex flex-col overflow-hidden border border-white/10 bg-white/[0.02] transition-colors hover:border-white/30"
-            >
-              <div className="relative aspect-video w-full overflow-hidden bg-black">
-                <iframe
-                  src={`https://player.vimeo.com/video/${p.vimeoId}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1&background=1&title=0&byline=0&portrait=0&controls=0`}
-                  title={p.title}
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full scale-[1.01]"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-black/10 transition-opacity duration-500 group-hover:opacity-0" />
-
-                {/* Title label, bottom left */}
-                <div className="pointer-events-none absolute bottom-3 left-3 flex flex-col gap-0.5">
-                  <span className="[font-family:var(--font-condensed)] text-[9px] tracking-[0.35em] text-white/60">
-                    {p.category.toUpperCase()}
-                  </span>
-                  <span className="[font-family:var(--font-display)] text-xs tracking-tight text-white/90 md:text-sm">
-                    {p.title}
-                  </span>
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      )}
     </section>
   );
 }
